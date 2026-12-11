@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Buddy System — Nashville's Entrepreneur Room | Ya Buddy Media</title>
+<meta name="description" content="A curated room of Nashville founders and operators. Bi-weekly sessions, a monthly content day, and an accountability buddy. Founding cohort: 15 spots, applications open.">
+<meta property="og:title" content="The Buddy System — Nashville's Entrepreneur Room">
+<meta property="og:description" content="Not a networking mixer. A working room where Nashville founders ship. Founding cohort applications open — 15 spots.">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#faf6ef; --ink:#16130e; --muted:#5c554a; --card:#ffffff;
+    --accent:#e4572e; --accent-dark:#c2431f; --line:#e7ddcd; --soft:#f3ead9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:22px 0;display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .brand{font-weight:800;letter-spacing:.02em;font-size:15px;text-transform:uppercase}
+  .brand span{color:var(--accent)}
+  .apply-link{font-weight:700;color:var(--ink);text-decoration:none;border:2px solid var(--ink);border-radius:999px;padding:8px 16px;font-size:14px;white-space:nowrap}
+  .hero{padding:44px 0 36px;text-align:left}
+  .badge{display:inline-block;background:var(--ink);color:#fff;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:7px 14px;margin-bottom:20px}
+  h1{font-size:clamp(38px,9vw,64px);line-height:1.02;letter-spacing:-.02em;font-weight:850}
+  h1 .accent{color:var(--accent)}
+  .sub{font-size:clamp(17px,4.4vw,20px);color:var(--muted);margin:20px 0 28px;max-width:600px}
+  .cta{display:inline-block;background:var(--accent);color:#fff;font-weight:800;font-size:17px;text-decoration:none;border-radius:14px;padding:16px 28px}
+  .cta:hover{background:var(--accent-dark)}
+  .cta-note{font-size:14px;color:var(--muted);margin-top:12px}
+  section{padding:34px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(26px,6vw,34px);letter-spacing:-.015em;line-height:1.12;margin-bottom:14px}
+  p.lead{color:var(--muted);font-size:17px;max-width:620px}
+  .grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+  @media(min-width:620px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card h3{font-size:17px;margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15px}
+  .num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--accent-dark);font-weight:800;font-size:14px;margin-bottom:10px}
+  ul.clean{list-style:none;margin-top:16px}
+  ul.clean li{padding:10px 0 10px 30px;position:relative;color:var(--muted);font-size:16px;border-bottom:1px solid var(--line)}
+  ul.clean li:last-child{border-bottom:none}
+  ul.clean li::before{content:"✓";position:absolute;left:2px;color:var(--accent);font-weight:800}
+  ul.clean.no li::before{content:"✕";color:#a39a89}
+  .price-card{background:var(--ink);color:#fff;border-radius:20px;padding:28px;margin-top:22px}
+  .price-card .tag{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#f2b49b}
+  .price{font-size:52px;font-weight:850;letter-spacing:-.02em;line-height:1.05;margin:8px 0 4px}
+  .price small{font-size:18px;font-weight:600;color:#cfc7b8}
+  .price-card p{color:#cfc7b8;font-size:15px}
+  .price-card .cta{margin-top:20px}
+  .steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:22px}
+  @media(min-width:620px){.steps{grid-template-columns:repeat(3,1fr)}}
+  form{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+  label{display:block;font-weight:700;font-size:14px;margin:18px 0 6px}
+  label:first-of-type{margin-top:0}
+  input,select,textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  textarea{min-height:96px;resize:vertical}
+  button.cta{border:none;cursor:pointer;width:100%;margin-top:24px;font-family:inherit}
+  .form-note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+  .status{display:none;border-radius:12px;padding:14px 16px;font-size:15px;margin-top:18px}
+  .status.ok{display:block;background:#e8f5e9;color:#1e5c2a}
+  .status.err{display:block;background:#fdecea;color:#8c2b1d}
+  footer{padding:36px 0 48px;border-top:1px solid var(--line);color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:var(--ink);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">Ya Buddy <span>Media</span></div>
+    <a class="apply-link" href="#apply">Apply</a>
+  </header>
+
+  <div class="hero">
+    <div class="badge">Founding cohort · 15 spots · Nashville</div>
+    <h1>The Buddy System.<br>Nashville's <span class="accent">entrepreneur room.</span></h1>
+    <p class="sub">Not a networking mixer. A curated room of founders and operators who meet in person to grow their businesses, their social presence, and their network — and hold each other to it between sessions.</p>
+    <a class="cta" href="#apply">Apply for a founding spot</a>
+    <p class="cta-note">Applications open through December. First session the week of January 11, 2027.</p>
+  </div>
+
+  <section>
+    <h2>How it works</h2>
+    <p class="lead">Small on purpose. Every member is paired with an accountability buddy for check-ins between sessions — the name is the mechanic.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="num">1</div>
+        <h3>Bi-weekly sessions · 90 minutes</h3>
+        <p>Wins and numbers from every member, one deep-dive teach (entrepreneurship, social growth, personal branding), two hot seats where the room solves a real problem, and public commitments for the next two weeks.</p>
+      </div>
+      <div class="card">
+        <div class="num">2</div>
+        <h3>Monthly content day</h3>
+        <p>Batch a month of personal-brand content with a real camera setup and direction. You leave with filmed clips, not homework.</p>
+      </div>
+      <div class="card">
+        <div class="num">3</div>
+        <h3>Your buddy</h3>
+        <p>Matched with another member for between-session accountability. Commitments get checked. Nobody quietly drifts.</p>
+      </div>
+      <div class="card">
+        <div class="num">4</div>
+        <h3>The room between sessions</h3>
+        <p>Private group chat, a member directory so you know who to call for what, connection asks every session, and a quarterly dinner.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Who it's for</h2>
+    <ul class="clean">
+      <li>Founders, creators, and operators in Nashville already making money — or close to it</li>
+      <li>People who know distribution is their bottleneck: social, personal brand, community</li>
+      <li>People who will actually show up in person, twice a month</li>
+    </ul>
+    <ul class="clean no">
+      <li>Not for pure beginners looking for motivation</li>
+      <li>Not for pitch-heavy networking — nobody is selling to the room</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Founding terms</h2>
+    <p class="lead">The founding cohort sets the culture, so founding members lock their rate for as long as they stay.</p>
+    <div class="price-card">
+      <div class="tag">Founding cohort · first 15 members</div>
+      <div class="price">$250<small>/month, locked for life</small></div>
+      <p>Or $625/quarter. After launch, standard membership is $300/month or $750/quarter — the founding rate never comes back.</p>
+      <p style="margin-top:10px">Application + a 15-minute call before anyone pays. Cancel anytime after the first quarter.</p>
+      <a class="cta" href="#apply">Apply now</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>How joining works</h2>
+    <div class="steps">
+      <div class="card"><div class="num">1</div><h3>Apply</h3><p>Five minutes, below. Tell us what you're building.</p></div>
+      <div class="card"><div class="num">2</div><h3>15-minute call</h3><p>We talk fit both ways. Application calls run January 5–9.</p></div>
+      <div class="card"><div class="num">3</div><h3>Session one</h3><p>Founding cohort meets the week of January 11, 2027, in Nashville.</p></div>
+    </div>
+  </section>
+
+  <section id="apply">
+    <h2>Apply for a founding spot</h2>
+    <p class="lead">15 spots. We read every application and reply either way.</p>
+    <form id="apply-form" action="https://formspree.io/f/mgayalbn" method="POST">
+      <label for="name">Your name</label>
+      <input id="name" name="name" type="text" autocomplete="name" required>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+
+      <label for="business">What are you building?</label>
+      <input id="business" name="business" type="text" placeholder="Business, brand, or role" required>
+
+      <label for="revenue">Where's the business right now?</label>
+      <select id="revenue" name="revenue_range" required>
+        <option value="" disabled selected>Pick one</option>
+        <option>Pre-revenue, building full-time</option>
+        <option>Under $5k/month</option>
+        <option>$5k–$25k/month</option>
+        <option>$25k–$100k/month</option>
+        <option>$100k+/month</option>
+      </select>
+
+      <label for="want">What do you want from the room?</label>
+      <textarea id="want" name="what_you_want" placeholder="The bottleneck you're trying to break, what you'd bring to the room…" required></textarea>
+
+      <label for="instagram">Instagram handle</label>
+      <input id="instagram" name="instagram" type="text" placeholder="@yourhandle" required>
+
+      <input type="hidden" name="_subject" value="Buddy System founding application">
+      <button class="cta" type="submit">Submit application</button>
+      <p class="form-note">No payment now. If it's a fit, we'll set up a 15-minute call.</p>
+      <div class="status" id="form-status" role="status"></div>
+    </form>
+  </section>
+
+  <footer>
+    <div>The Buddy System — by Ya Buddy Media · Nashville, TN</div>
+    <a href="https://www.instagram.com/yabuddymedia" target="_blank" rel="noopener">@yabuddymedia</a>
+  </footer>
+
+</div>
+<script>
+  var form = document.getElementById('apply-form');
+  var statusBox = document.getElementById('form-status');
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (form.action.indexOf('YOUR_ID') !== -1) {
+      statusBox.className = 'status err';
+      statusBox.textContent = 'Applications are not wired up yet — this page is still in preview.';
+      return;
+    }
+    var btn = form.querySelector('button[type=submit]');
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    }).then(function (res) {
+      if (res.ok) {
+        form.reset();
+        statusBox.className = 'status ok';
+        statusBox.textContent = 'Application received. We read every one and will reply either way — application calls run January 5–9.';
+        btn.textContent = 'Application sent';
+      } else {
+        throw new Error('submit failed');
+      }
+    }).catch(function () {
+      statusBox.className = 'status err';
+      statusBox.textContent = 'That did not go through. Try again in a minute.';
+      btn.disabled = false;
+      btn.textContent = 'Submit application';
+    });
+  });
+</script>
+</body>
+</html>
