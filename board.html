@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>The Buddy Board — This Tuesday's Room | The Buddy System</title>
+<style>
+:root{--bg:#faf6ef;--ink:#16130e;--muted:#5c554a;--card:#fff;--accent:#e4572e;--accent-dark:#c2431f;--line:#e7ddcd;--soft:#f3ead9}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:680px;margin:0 auto;padding:24px 18px 48px}
+.badge{display:inline-block;background:var(--ink);color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:6px 12px}
+h1{font-size:clamp(34px,9vw,52px);line-height:1.03;letter-spacing:-.02em;margin:16px 0 8px}h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:17px;margin-bottom:8px}.note{font-size:13px;color:var(--muted);margin-bottom:24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-bottom:16px}
+.head{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+.avatar{width:56px;height:56px;flex:0 0 56px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:850;font-size:20px;color:var(--accent)}
+.name{font-weight:850;font-size:19px}.building{color:var(--muted);font-size:15px}
+.row{display:grid;grid-template-columns:88px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.tag{font-weight:850;font-size:12px;letter-spacing:.05em;text-transform:uppercase;padding-top:2px}
+.w{color:#1e7a34}.l{color:#b3261e}.life{color:var(--accent)}
+.promise{background:var(--soft);border-radius:12px;padding:12px 14px;font-size:15px;margin-top:12px}
+.promise b{text-transform:uppercase;font-size:12px;letter-spacing:.05em}
+.empty{text-align:center;color:var(--muted);padding:28px 22px}
+h2{font-size:26px;letter-spacing:-.015em;margin:34px 0 6px}
+form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:16px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}label:first-of-type{margin-top:0}
+input,textarea{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+textarea{min-height:64px;resize:vertical}
+button{border:none;cursor:pointer;width:100%;margin-top:22px;background:var(--accent);color:#fff;font-weight:800;font-size:17px;border-radius:14px;padding:16px;font-family:inherit}
+button:hover{background:var(--accent-dark)}
+.form-note{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.status{display:none;border-radius:12px;padding:14px 16px;font-size:15px;margin-top:16px}
+.status.ok{display:block;background:#e8f5e9;color:#1e5c2a}.status.err{display:block;background:#fdecea;color:#8c2b1d}
+footer{color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+</style></head><body><div class="wrap">
+<div class="badge">The Buddy System · Tuesdays 8–9 AM · Nashville</div>
+<h1>The Buddy <span>Board.</span></h1>
+<p class="sub">This Tuesday's room, before the room. Scroll it Monday night, walk in Tuesday already knowing who to talk to.</p>
+<p class="note">For approved attendees only. What gets said in the room stays in the room.</p>
+
+<div id="cards">
+  <div class="card empty">Cards for this Tuesday land here Monday night.<br>Coming Tuesday? Submit yours below by Monday 8 PM.</div>
+</div>
+
+<h2>Submit your card</h2>
+<p class="sub">Thirty seconds. This replaces the intro round, so make it real.</p>
+<form id="card-form" action="https://formspree.io/f/mgayalbn" method="POST">
+  <label for="name">Your name</label>
+  <input id="name" name="name" type="text" autocomplete="name" required>
+  <label for="email">Email</label>
+  <input id="email" name="email" type="email" autocomplete="email" required>
+  <label for="building">What are you building?</label>
+  <input id="building" name="business" type="text" placeholder="Business, brand, or role" required>
+  <label for="instagram">Instagram handle</label>
+  <input id="instagram" name="instagram" type="text" placeholder="@yourhandle" required>
+  <label for="win">The W — one win this week</label>
+  <textarea id="win" name="win" placeholder="A number if you've got one" required></textarea>
+  <label for="loss">The L — one loss</label>
+  <textarea id="loss" name="loss" placeholder="Unpolished. Something that flopped or still stings." required></textarea>
+  <label for="lifeline">The Lifeline — one thing you need</label>
+  <textarea id="lifeline" name="lifeline" placeholder="An intro, a skill, a vendor, a second set of eyes. Specific beats vague." required></textarea>
+  <label for="promise">Buddy Promise</label>
+  <input id="promise" name="buddy_promise" type="text" placeholder="By next Tuesday I will…" required>
+  <input type="hidden" name="_subject" value="Buddy Board card">
+  <input type="hidden" name="form_type" value="buddy_board_card">
+  <button type="submit">Put me on the board</button>
+  <p class="form-note">Cards due Monday 8 PM. Board goes out to approved attendees Monday night.</p>
+  <div class="status" id="form-status" role="status"></div>
+</form>
+
+<footer>The Buddy System — by Ya Buddy Media · Nashville, TN</footer>
+</div>
+<script>
+var form=document.getElementById('card-form'),statusBox=document.getElementById('form-status');
+form.addEventListener('submit',function(e){e.preventDefault();
+var btn=form.querySelector('button[type=submit]');btn.disabled=true;btn.textContent='Sending…';
+fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+.then(function(res){if(res.ok){form.reset();statusBox.className='status ok';statusBox.textContent='Card received. See you Tuesday, buddy.';btn.textContent='Card sent';}else{throw new Error('failed');}})
+.catch(function(){statusBox.className='status err';statusBox.textContent='That did not go through. Try again in a minute.';btn.disabled=false;btn.textContent='Put me on the board';});});
+</script></body></html>
